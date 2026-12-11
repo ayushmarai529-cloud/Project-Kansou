@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>静岡研修旅行 感想文 - ライ アユシュマ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1b365d;    /* 落ち着いたネイビー */
+      --accent: #c8963e;     /* 上品なゴールド */
+      --soft-bg: #f7f9fc;    /* 目に優しい背景色 */
+      --card-bg: #ffffff;
+      --text-main: #2d3748;
+      --text-sub: #5a6778;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans JP", sans-serif;
+      background-color: var(--soft-bg);
+      color: var(--text-main);
+      line-height: 1.9;
+    }
+
+    /* Top Bar with Google Translate */
+    .top-bar {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .top-bar .site-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.05em;
+    }
+
+    /* Google Translate Styling */
+    #google_translate_element select {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e0;
+      font-size: 13px;
+      color: var(--text-main);
+      background-color: #f8fafc;
+      cursor: pointer;
+    }
+
+    /* Hero Header */
+    header {
+      background: linear-gradient(135deg, #162c4e 0%, #264d82 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 55px 20px 65px;
+    }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #f6dc9c;
+      font-size: 12px;
+      padding: 4px 16px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+      letter-spacing: 0.06em;
+    }
+
+    header h1 {
+      font-family: "Noto Serif JP", serif;
+      font-size: 30px;
+      margin-bottom: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    header .subtitle {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: -30px auto 60px;
+      padding: 0 20px;
+    }
+
+    /* Intro Card */
+    .intro-box {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 32px 40px;
+      box-shadow: 0 6px 24px rgba(27, 54, 93, 0.06);
+      border-top: 4px solid var(--accent);
+      margin-bottom: 40px;
+    }
+
+    .author-info {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--text-sub);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #edf2f7;
+    }
+
+    .author-info strong {
+      color: var(--primary);
+      font-size: 16px;
+    }
+
+    .intro-box p {
+      font-size: 16px;
+      text-indent: 1em;
+    }
+
+    /* Alternating Photo + Essay Rows */
+    .story-row {
+      display: flex;
+      align-items: center;
+      gap: 35px;
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 32px;
+      box-shadow: 0 6px 20px rgba(27, 54, 93, 0.05);
+      transition: transform 0.2s ease;
+    }
+
+    .story-row:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Even rows flip image to the right */
+    .story-row.reverse {
+      flex-direction: row-reverse;
+    }
+
+    .story-media {
+      flex: 1 1 46%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .story-media img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .sub-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .sub-photos img {
+      height: 115px;
+      border-radius: 8px;
+    }
+
+    .story-text {
+      flex: 1 1 54%;
+    }
+
+    .highlight-tag {
+      display: inline-block;
+      background-color: #fdf6e7;
+      color: #9c6d19;
+      border: 1px solid #ebd39e;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    .story-text h2 {
+      font-family: "Noto Serif JP", serif;
+      font-size: 21px;
+      color: var(--primary);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .story-text p {
+      font-size: 15.5px;
+      color: var(--text-main);
+      text-align: justify;
+    }
+
+    /* Conclusion Box */
+    .conclusion-box {
+      background: linear-gradient(135deg, #ffffff 0%, #f1f5fb 100%);
+      border-radius: 14px;
+      padding: 35px 40px;
+      border-left: 5px solid var(--primary);
+      box-shadow: 0 6px 20px rgba(27, 54, 93, 0.05);
+      margin-top: 40px;
+    }
+
+    .conclusion-box h3 {
+      font-family: "Noto Serif JP", serif;
+      font-size: 20px;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .conclusion-box p {
+      font-size: 16px;
+      text-indent: 1em;
+    }
+
+    /* Back Button */
+    .footer-nav {
+      text-align: center;
+      margin-top: 45px;
+    }
+
+    .btn-back {
+      display: inline-block;
+      background-color: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 13px 34px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(27, 54, 93, 0.2);
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-back:hover {
+      background-color: #264d82;
+      transform: translateY(-2px);
+    }
+
+    /* Responsive for Mobile/Tablet */
+    @media (max-width: 768px) {
+      .story-row, .story-row.reverse {
+        flex-direction: column;
+        padding: 22px;
+        gap: 20px;
+      }
+      .story-media, .story-text {
+        width: 100%;
+      }
+      .intro-box, .conclusion-box {
+        padding: 25px 22px;
+      }
+      header h1 {
+        font-size: 23px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation & Google Translate -->
+  <div class="top-bar">
+    <div class="site-label">✦ SURUGA HERITAGE ・ 静岡研修旅行</div>
+    <div id="google_translate_element"></div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="badge">研修旅行の思い出と学び</div>
+    <h1>静岡研修旅行を通して印象に残ったこと</h1>
+    <div class="subtitle">令和8年9月12日（土）実施 ／ 清水港・駿河湾・三保の松原・久能山東照宮</div>
+  </header>
+
+  <div class="container">
+
+    <!-- Introduction -->
+    <div class="intro-box">
+      <div class="author-info">
+        <span>作成者：<strong>ライ アユッスマ</strong></span>
+        <span>目的地：静岡県（清水・駿河湾エリア）</span>
+      </div>
+      <p>令和8年9月12日、学校の研修旅行で静岡県へ行きました。当日は少し曇り空でしたが、普段の教室での勉強やアルバイトとは違う環境の中で、友達や先生と一緒にたくさんの新しい体験をすることができ、心に残る素晴らしい一日になりました。</p>
+    </div>
+
+    <!-- Section 1: Photo Left, Text Right -->
+    <section class="story-row">
+      <div class="story-media">
+        <img src="IMG_4304.jpeg" alt="ビュッフェのスイーツプレート">
+        <div class="sub-photos">
+          <img src="IMG_4303.jpeg" alt="はとばキッチン店内">
+          <img src="IMG_4305.jpeg" alt="清水港の観覧車">
+        </div>
+      </div>
+      <div class="story-text">
+        <span class="highlight-tag">★ 印象に残ったポイント ① 美食と港の散策</span>
+        <h2>はとばキッチンでのスイーツと清水港の風景</h2>
+        <p>まず訪れた「はとばキッチン」は、海沿いの開放感あふれる素敵なレストランでした。特に私の印象に残ったのは、種類豊富なデザートビュッフェです。ロールケーキやチョコケーキ、マンゴーのプチケーキなど色とりどりのスイーツが並び、見た目も味も存分に楽しみました。食後には観覧車が見える港の周辺を散策し、友達と笑顔で写真を撮りながら最高に楽しい時間を過ごしました。</p>
+      </div>
+    </section>
+
+    <!-- Section 2: Text Left, Photo Right -->
+    <section class="story-row reverse">
+      <div class="story-media">
+        <img src="IMG_4359.jpeg" alt="三保の松原の海岸">
+      </div>
+      <div class="story-text">
+        <span class="highlight-tag">★ 印象に残ったポイント ② 雄大な自然</span>
+        <h2>駿河湾クルーズと三保の松原の波打ち際</h2>
+        <p>午後は「駿河湾クルーズ」で海からの景色を満喫した後、「三保の松原」を訪れました。広く続く海岸線と打ち寄せる白い波の音がとても心地よく、波打ち際をクラスメイトと一緒に歩きながら自然の雄大さを肌で感じることができました。普段の忙しい毎日を忘れ、心からリフレッシュできた特別な時間です。</p>
+      </div>
+    </section>
+
+    <!-- Section 3: Photo Left, Text Right -->
+    <section class="story-row">
+      <div class="story-media">
+        <img src="IMG_4395.jpeg" alt="久能山東照宮の社殿">
+        <div class="sub-photos">
+          <img src="IMG_4380.jpeg" alt="久能山からの眺望">
+          <img src="IMG_4411.jpeg" alt="伝 徳川家康公 御手形">
+        </div>
+      </div>
+      <div class="story-text">
+        <span class="highlight-tag">★ 印象に残ったポイント ③ 歴史と絶景</span>
+        <h2>久能山東照宮の社殿と上から見下ろす大パノラマ</h2>
+        <p>最後に訪れた「久能山東照宮」では、日本の歴史の重みに深く感動しました。高い場所から見下ろす緑の山々と海、そして街並みが広がる景色はまさに絶景でした。重厚感のある歴史的な社殿の見学や、「伝・徳川家康公の御手形」を間近で見たことで、教科書だけでは味わえない日本の伝統と歴史を身近に感じることができました。</p>
+      </div>
+    </section>
+
+    <!-- Section 4: Text Left, Photo Right -->
+    <section class="story-row reverse">
+      <div class="story-media">
+        <img src="IMG_4426.jpeg" alt="静岡いちごサイダー">
+      </div>
+      <div class="story-text">
+        <span class="highlight-tag">★ 印象に残ったポイント ④ 旅の締めくくり</span>
+        <h2>友達と乾杯した「静岡いちごサイダー」</h2>
+        <p>たくさん歩いて参拝を終えた後、お土産屋さんで見つけた「静岡いちごサイダー」を友達と一緒に購入して乾杯しました。甘酸っぱくて爽やかな炭酸の味わいが疲れた体に染み渡り、友達と笑い合ったこの瞬間は、今回の研修旅行の中でも特に楽しくて忘れられない思い出になりました。</p>
+      </div>
+    </section>
+
+    <!-- Conclusion -->
+    <div class="conclusion-box">
+      <h3>まとめ・今後の学校生活に向けて</h3>
+      <p>今回の研修旅行を通して、実際に現地へ足を運び、美味しいものを食べ、自然や歴史を自分の目で見て体験することの大切さを改めて学びました。また、友達と行動を共にする中で、クラスの絆もより深まったと感じています。この貴重な思い出と学びを大切にし、これからの学校生活や将来の目標に向かって、さらに努力していきたいと思います。</p>
+    </div>
+
+    <!-- Back Button -->
+    <div class="footer-nav">
+      <a href="index.html" class="btn-back">← 研修旅行トップページへ戻る</a>
+    </div>
+
+  </div>
+
+  <!-- Google Translate Script -->
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'ja',
+        includedLanguages: 'ja,en,ne,vi,zh-CN,ko',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    }
+  </script>
+  <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+</html>
